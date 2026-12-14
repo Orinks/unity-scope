@@ -61,6 +61,9 @@ namespace UnityScope.Server
             if (path == "/text-extractors" && method == "POST")
                 return TextExtractorsEndpoint.Register(query);
 
+            if (path == "/raycast" && method == "GET")
+                return _dispatcher.Run(() => RaycastEndpoint.Handle(query));
+
             if (path == "/invoke" && method == "POST")
             {
                 if (!_allowInvoke)
